@@ -227,7 +227,19 @@ func (s *Service) CopyTo(ctx context.Context, dst string) error {
 	return nil
 }
 
-// closeOpened — (оптимизация статистики), закрытие, затирание DEK.
+// Backup — автокопия открытой базы сейчас (перед удалением «со всем содержимым»).
+// Делается всегда, даже при «0 копий»; старые копии здесь не удаляются (ротация — при открытии).
+// Вызывать вне транзакции: VACUUM INTO внутри открытой транзакции не работает.
+func (s *Service) Backup(ctx context.Context) (string, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.active == nil {
+		return "", errs.VaultNotOpen
+	}
+	return s.backup(ctx, s.active, s.backupFolder(s.active.path))
+}
+
+// closeOpened —(оптимизация статистики), закрытие, затирание DEK.
 // Сжатие не нужно: auto_vacuum = FULL освобождает место сразу (решение этапа 2).
 // optimize = false — база не открылась (например, новее программы): в файл не пишем.
 func closeOpened(ctx context.Context, o *opened, optimize bool) error {

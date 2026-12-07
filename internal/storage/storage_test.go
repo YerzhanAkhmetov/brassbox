@@ -381,7 +381,8 @@ func TestLoadMigrations(t *testing.T) {
 
 	embedded, err := Migrations()
 	require.NoError(t, err, "вшитые миграции программы читаются")
-	assert.Empty(t, embedded, "этап 2: миграций ещё нет (схема — этап 3)")
+	require.NotEmpty(t, embedded, "этап 3: есть схема 001_init.sql")
+	assert.Equal(t, "init", embedded[0].Name)
 }
 
 func TestFileURI(t *testing.T) {

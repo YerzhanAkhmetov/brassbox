@@ -3,7 +3,7 @@ VERSION ?= 0.0.0-dev
 LDFLAGS := -X brassbox/internal/constant.Version=$(VERSION)
 GOBIN   := $(shell go env GOPATH)/bin
 
-.PHONY: help dev build build-win test test-go test-front lint generate dist
+.PHONY: help dev build build-win test test-go test-front lint generate dist sqlc sqlc-check
 
 help: ## список команд
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -34,3 +34,10 @@ test-front: ## Vitest
 lint: dist ## golangci-lint + eslint + проверка типов
 	$(GOBIN)/golangci-lint run ./...
 	cd frontend && pnpm lint && pnpm exec vue-tsc -b
+
+sqlc: ## Go-код запросов из internal/storage/queries → internal/storage/db
+	$(GOBIN)/sqlc generate
+
+sqlc-check: ## SQL без кириллицы (баг sqlc) и сгенерированный код свежий
+	@if grep -rn '[А-Яа-яЁё]' internal/storage/queries internal/storage/migrations/*.sql; then echo "кириллица в SQL ломает sqlc — уберите"; exit 1; fi
+	$(GOBIN)/sqlc diff

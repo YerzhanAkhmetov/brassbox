@@ -41,6 +41,28 @@ const (
 	VaultNotOpen = Err("vault_not_open")
 )
 
+// Блоки, типы, папки (этап 3а).
+const (
+	NameEmpty       = Err("name_empty")
+	NameTooLong     = Err("name_too_long")
+	NameTaken       = Err("name_taken")
+	IconInvalid     = Err("icon_invalid")
+	ColorInvalid    = Err("color_invalid")
+	SettingsInvalid = Err("settings_invalid")
+	BlockSystem     = Err("block_system")
+	BlockNotEmpty   = Err("block_not_empty")
+	KindNotAllowed  = Err("kind_not_allowed")
+	TypeBuiltin     = Err("type_builtin")
+	TypeKindLocked  = Err("type_kind_locked")
+	TypeFieldsDoc   = Err("type_fields_doc")
+	EnvDuplicate    = Err("env_duplicate")
+	FieldKind       = Err("field_kind")
+	TemplateTooBig  = Err("template_too_big")
+	FolderCycle     = Err("folder_cycle")
+	FolderTarget    = Err("folder_target")
+	OrderMismatch   = Err("order_mismatch")
+)
+
 // texts — текст для пользователя по коду. Коротко, без технических деталей.
 var texts = map[Err]string{ //nolint:gosec // G101: user-facing texts, not credentials
 	Internal:       "Что-то пошло не так. Подробности — в журнале.",
@@ -64,6 +86,25 @@ var texts = map[Err]string{ //nolint:gosec // G101: user-facing texts, not crede
 	VaultCorrupt: "Хранилище повреждено. Восстановите его из копии.",
 	VaultTooNew:  "Хранилище создано более новой версией Brassbox. Обновите программу.",
 	VaultNotOpen: "Хранилище не открыто.",
+
+	NameEmpty:       "Введите название.",
+	NameTooLong:     "Название слишком длинное (можно до 200 символов).",
+	NameTaken:       "Такое название уже есть.",
+	IconInvalid:     "Такого значка нет.",
+	ColorInvalid:    "Такого цвета нет.",
+	SettingsInvalid: "Настройки блока не сохранились: неверный формат.",
+	BlockSystem:     "Встроенный блок нельзя переименовать или удалить.",
+	BlockNotEmpty:   "Удалить можно только пустой блок: сначала уберите из него папки и записи.",
+	KindNotAllowed:  "В этом блоке такой вид записей нельзя.",
+	TypeBuiltin:     "Встроенный тип нельзя удалить или сменить ему вид.",
+	TypeKindLocked:  "Вид нельзя сменить: у типа уже есть записи.",
+	TypeFieldsDoc:   "У страницы нет полей и окружений, а у записи с полями — заготовки и статуса.",
+	EnvDuplicate:    "Окружения повторяются.",
+	FieldKind:       "Такого вида поля нет.",
+	TemplateTooBig:  "Текст слишком большой (можно до 5 МБ).",
+	FolderCycle:     "Папку нельзя перенести в саму себя или во вложенную папку.",
+	FolderTarget:    "Выберите другую папку этого блока.",
+	OrderMismatch:   "Порядок устарел — обновите список и попробуйте ещё раз.",
 }
 
 // ErrFull — ошибка с пояснением для журнала (Desc на экран не выводится).

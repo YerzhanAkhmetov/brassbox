@@ -25,4 +25,6 @@ type Vault interface {
 	SecretKey() ([]byte, error)
 	// CopyTo — копия открытой базы в новый файл dst (вместе с заголовком).
 	CopyTo(ctx context.Context, dst string) error
+	// Backup — автокопия сейчас, в папку автокопий базы; путь копии.
+	Backup(ctx context.Context) (string, error)
 }
